@@ -1,0 +1,112 @@
+pets:
+  dog:
+    description: "Активный питомец с высокими требованиями к времени и бюджету."
+    rules:
+      - id: dog_min_home_size
+        dimension: housing
+        severity: risk
+        message: "Для собаки желательно жилье от 35 м2."
+        when:
+          field: home_size_m2
+          op: gte
+          value: 35
+      - id: dog_max_hours_away
+        dimension: time
+        severity: hard
+        message: "Собаке сложно оставаться одной дольше 8 часов в день."
+        when:
+          field: hours_away_per_day
+          op: lte
+          value: 8
+      - id: dog_min_budget
+        dimension: budget
+        severity: risk
+        message: "Бюджет на собаку обычно начинается примерно от 18 000 в месяц."
+        when:
+          field: budget_monthly
+          op: gte
+          value: 18000
+
+  cat:
+    description: "Гибкий питомец, но требует стабильного ухода."
+    rules:
+      - id: cat_min_home_size
+        dimension: housing
+        severity: risk
+        message: "Для комфортного содержания кошки желательно от 20 м2."
+        when:
+          field: home_size_m2
+          op: gte
+          value: 20
+      - id: cat_max_hours_away
+        dimension: time
+        severity: risk
+        message: "При долгом отсутствии нужен дополнительный уход и обогащение среды."
+        when:
+          field: hours_away_per_day
+          op: lte
+          value: 12
+      - id: cat_min_budget
+        dimension: budget
+        severity: risk
+        message: "Желателен ежемесячный бюджет от 10 000 на корм и базовый уход."
+        when:
+          field: budget_monthly
+          op: gte
+          value: 10000
+
+  fish:
+    description: "Подходит для занятых людей, но требует стабильных условий аквариума."
+    rules:
+      - id: fish_min_home_size
+        dimension: housing
+        severity: risk
+        message: "Для аквариума и оборудования желательно минимум 12 м2 жилья."
+        when:
+          field: home_size_m2
+          op: gte
+          value: 12
+      - id: fish_min_budget
+        dimension: budget
+        severity: risk
+        message: "Нужен бюджет от 5 000 на расходники и обслуживание аквариума."
+        when:
+          field: budget_monthly
+          op: gte
+          value: 5000
+      - id: fish_has_children_note
+        dimension: family
+        severity: risk
+        message: "При наличии детей важно контролировать безопасность оборудования и воды."
+        when:
+          field: has_children
+          op: eq
+          value: true
+
+  cockatoo:
+    description: "Какаду требует много внимания, социализации и стабильного бюджета."
+    rules:
+      - id: cockatoo_max_hours_away
+        dimension: time
+        severity: hard
+        message: "Какаду плохо переносит одиночество дольше 6 часов в день."
+        when:
+          field: hours_away_per_day
+          op: lte
+          value: 6
+      - id: cockatoo_min_home_size
+        dimension: housing
+        severity: risk
+        message: "Для какаду желательно пространство от 30 м2."
+        when:
+          field: home_size_m2
+          op: gte
+          value: 30
+      - id: cockatoo_min_budget
+        dimension: budget
+        severity: risk
+        message: "На какаду нужен бюджет от 20000 в месяц."
+        when:
+          field: budget_monthly
+          op: gte
+          value: 20000
